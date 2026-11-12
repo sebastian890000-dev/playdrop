@@ -1,0 +1,29 @@
+"use client";
+
+import Link from "next/link";
+import { money, platformName, productUrl } from "@/lib/products";
+import { useStore } from "@/components/StoreProvider";
+import { Cover } from "@/components/product/Cover";
+import { QuantityControl } from "@/components/cart/QuantityControl";
+
+export function CartItem({ line }) {
+  const { setQty, remove, setCartOpen } = useStore();
+  const { id, qty, product: p } = line;
+
+  return (
+    <li className="flex gap-4">
+      <div className="h-20 w-16 shrink-0 overflow-hidden rounded-md"><Cover p={p} /></div>
+      <div className="flex flex-1 flex-col">
+        <Link href={productUrl(p)} onClick={() => setCartOpen(false)} className="font-semibold hover:text-accent">
+          {p.title}
+        </Link>
+        <p className="text-xs text-muted">{platformName(p.platform)} · Clave digital</p>
+        <div className="mt-auto flex items-center gap-2">
+          <QuantityControl qty={qty} onChange={(n) => setQty(id, n)} />
+          <button className="ml-3 text-xs text-muted hover:text-fg" onClick={() => remove(id)}>Quitar</button>
+        </div>
+      </div>
+      <p className="font-semibold">{money(p.price * qty)}</p>
+    </li>
+  );
+}
