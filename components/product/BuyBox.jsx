@@ -18,7 +18,7 @@ export function BuyBox({ p, platform }) {
 
   return (
     <aside className="h-fit rounded-2xl border border-line bg-panel p-6 lg:sticky lg:top-24">
-      <p className="text-sm text-muted">Clave de {platform.name} · {p.region}</p>
+      <p className="text-sm text-muted">{platform.name} · Digital</p>
       <div className="mt-3 flex items-end gap-3">
         <Price price={p.price} oldPrice={p.oldPrice} size="text-4xl" />
         {off > 0 && <span className="mb-1 rounded-md bg-accent px-2 py-1 text-sm font-bold text-ink">-{off}%</span>}

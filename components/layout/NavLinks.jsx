@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { platforms } from "@/lib/products";
 
 export const navLinks = [
-  ...platforms.map((p) => ({ label: p.name, href: `/plataforma/${p.slug}` })),
+  // En el menú usamos el nombre corto (PS5, Xbox...) para que entre en una línea
+  ...platforms.map((p) => ({ label: p.short, href: `/plataforma/${p.slug}` })),
   { label: "Todos los juegos", href: "/juegos" },
   { label: "Tarjetas regalo", href: "/tarjetas-regalo" },
 ];
