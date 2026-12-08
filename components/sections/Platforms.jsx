@@ -1,18 +1,22 @@
-import { platforms, products } from "@/lib/products";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+"use client";
+
+import { platforms } from "@/lib/products";
+import { useCatalog } from "@/components/CatalogProvider";
 import { PlatformCard } from "@/components/sections/PlatformCard";
 
 export function Platforms() {
+  const { products } = useCatalog();
   return (
-    <section className="border-b border-line bg-panel/40 py-20">
+    <section aria-labelledby="consolas" className="pb-8">
       <div className="wrap">
-        <SectionHeading title="Claves por plataforma" subtitle="Elegí tu plataforma y mirá todo su catálogo." />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <h2 id="consolas" className="sr-only">Comprar por consola</h2>
+        <div className="grid grid-cols-2 overflow-hidden rounded-2xl lg:grid-cols-4">
           {platforms.map((pl) => (
             <PlatformCard
               key={pl.slug}
               slug={pl.slug}
               name={pl.name}
+              short={pl.short}
               count={products.filter((p) => p.platform === pl.slug).length}
             />
           ))}

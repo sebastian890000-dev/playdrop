@@ -10,13 +10,43 @@ export function CartEmpty({ onNavigate }) {
   );
 }
 
-export function CartSuccess({ email }) {
+// Los códigos entregados. Se muestra después de que el "drop" se abre.
+export function OrderCodes({ order, saved }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-panel p-12 text-center">
-      <div className="grid h-14 w-14 place-items-center rounded-full bg-accent text-2xl text-ink">✓</div>
-      <p className="font-display text-2xl font-bold">¡Compra confirmada!</p>
-      <p className="text-muted">Tus claves llegan a {email} en segundos.</p>
-      <Link href="/" className="btn btn-ghost mt-4">Seguir comprando</Link>
+    <div className="rounded-2xl border border-line bg-panel p-6 md:p-8">
+      <div className="text-center">
+        <p className="font-display text-2xl font-bold">¡Listo! Ya es tuyo</p>
+        <p className="text-muted">
+          Pedido <span className="num font-semibold text-fg">{order.id}</span>
+          {order.email ? `. También te lo enviamos a ${order.email}.` : "."}
+        </p>
+      </div>
+      <ul className="mt-8 space-y-4">
+        {order.items.map((i) => (
+          <li key={i.id} className="rounded-xl border border-line p-4">
+            <p className="font-semibold">{i.title}{i.qty > 1 ? ` × ${i.qty}` : ""}</p>
+            {i.codes.length > 0 && (
+              <ul className="mt-2 space-y-1">
+                {i.codes.map((c) => (
+                  <li key={c} className="num select-all rounded-md bg-ink px-3 py-2 font-mono text-sm tracking-wide">{c}</li>
+                ))}
+              </ul>
+            )}
+            {i.codes.length < i.qty && (
+              <p className="mt-2 text-sm text-muted">
+                {i.qty - i.codes.length === i.qty ? "El código" : `${i.qty - i.codes.length} código(s)`} te llega por email apenas esté disponible.
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-center text-sm text-muted">
+        {saved ? "La compra quedó guardada en tu cuenta." : "Guardá estos códigos: compraste como invitado, así que no quedan en una cuenta."}
+      </p>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        {saved && <Link href="/mis-compras" className="btn btn-primary">Ver mis compras</Link>}
+        <Link href="/" className="btn btn-ghost">Seguir comprando</Link>
+      </div>
     </div>
   );
 }

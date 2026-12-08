@@ -15,7 +15,7 @@ export function GiftCard({ g }) {
           <p className="text-sm">
             <Link href={productUrl(g)} className="after:absolute after:inset-0">{g.title}</Link>
           </p>
-          <p className="font-bold">{money(g.price)}</p>
+          <p className="num font-bold">{money(g.price)}</p>
         </div>
         <button className="btn btn-ghost relative z-10 !h-9 text-sm" onClick={() => add(g.id)}>Agregar</button>
       </div>

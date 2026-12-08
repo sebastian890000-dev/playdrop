@@ -5,6 +5,7 @@ import { useStore } from "@/components/StoreProvider";
 import { navLinks } from "@/components/layout/NavLinks";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { AuthButtons } from "@/components/auth/AuthButtons";
+import { isAdmin } from "@/lib/admin";
 
 export function MobileMenu({ onClose }) {
   const { user } = useStore();
@@ -18,6 +19,12 @@ export function MobileMenu({ onClose }) {
             {l.label}
           </Link>
         ))}
+        {isAdmin(user) && (
+          <Link href="/admin" onClick={onClose} className="rounded-md px-2 py-3 font-semibold hover:bg-panel">Panel admin</Link>
+        )}
+        {user && !isAdmin(user) && (
+          <Link href="/mis-compras" onClick={onClose} className="rounded-md px-2 py-3 font-semibold hover:bg-panel">Mis compras</Link>
+        )}
         {!user && <AuthButtons className="mt-2 grid grid-cols-2 sm:hidden" onClick={onClose} />}
       </div>
     </div>

@@ -17,7 +17,7 @@ export function CartSummary({ children, className = "" }) {
         <b>{money(total)}</b>
       </div>
       {children}
-      <p className="text-center text-xs text-muted">Entrega instantánea por email y en tu biblioteca.</p>
+      <p className="text-center text-xs text-muted">Los códigos aparecen al pagar y te llegan por email.</p>
     </div>
   );
 }

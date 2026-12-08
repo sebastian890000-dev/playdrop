@@ -1,14 +1,19 @@
 import Link from "next/link";
+import { platformColor } from "@/lib/products";
 
-export function PlatformCard({ slug, name, count }) {
+// Cada consola con su propio color, el mismo de las cajas
+export function PlatformCard({ slug, name, short, count }) {
   return (
     <Link
       href={`/plataforma/${slug}`}
-      className="card flex h-40 flex-col justify-between rounded-xl border border-line bg-panel p-6"
+      className={`group flex min-h-36 flex-col justify-between p-5 text-white md:min-h-44 md:p-7 ${platformColor[slug]}`}
     >
-      <span className="font-display text-2xl font-bold">{name}</span>
-      <span className="flex items-center justify-between text-sm text-muted">
-        {count} juegos <span className="text-accent">→</span>
+      <span className="font-display text-5xl font-extrabold leading-none tracking-tight font-stretch-semi-condensed transition-transform duration-200 group-hover:translate-x-1 md:text-6xl">
+        {short}
+      </span>
+      <span className="mt-4 text-sm text-white/80">
+        <span className="sr-only">{name}: </span>
+        <span className="num font-semibold text-white">{count}</span> juegos
       </span>
     </Link>
   );

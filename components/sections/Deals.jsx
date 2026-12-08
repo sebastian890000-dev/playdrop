@@ -1,11 +1,23 @@
-import { platforms, products } from "@/lib/products";
+"use client";
+
+import { platforms } from "@/lib/products";
+import { useCatalog } from "@/components/CatalogProvider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProductGrid } from "@/components/product/ProductGrid";
 
-// Los 2 más vendidos de cada plataforma (el catálogo viene ordenado por popularidad)
-const bestSellers = platforms.flatMap((pl) => products.filter((p) => p.platform === pl.slug).slice(0, 2));
-
 export function Deals() {
+  const { products, sold } = useCatalog();
+
+  // Unidades vendidas por juego; si todavía no hay ventas, manda el orden del catálogo (popularidad)
+  const bestSellers = platforms.flatMap((pl) =>
+    products
+      .filter((p) => p.platform === pl.slug)
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => sold(b.p.id) - sold(a.p.id) || a.i - b.i)
+      .slice(0, 2)
+      .map(({ p }) => p)
+  );
+
   return (
     <section className="py-20">
       <div className="wrap">

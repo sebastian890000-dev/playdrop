@@ -11,7 +11,9 @@ export function AuthCard({ register, next }) {
         <AuthTabs mode={register ? "register" : "login"} next={next} />
         <h1 className="font-display text-2xl font-bold">{register ? "Creá tu cuenta" : "Bienvenido de vuelta"}</h1>
         <p className="mb-5 mt-1 text-sm text-muted">
-          {register ? "Guardá tus claves y recibí ofertas." : "Entrá para ver tu biblioteca de claves."}
+          {register
+            ? "Con una cuenta guardás tus compras y sus códigos. No hace falta para comprar."
+            : "Entrá para ver tus compras y sus códigos."}
         </p>
         <AuthForm register={register} next={next} />
       </div>
