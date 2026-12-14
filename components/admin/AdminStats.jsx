@@ -12,10 +12,11 @@ export function AdminStats({ orders, products, stock }) {
 
   const byGame = new Map();
   for (const i of games) {
-    const row = byGame.get(i.id) ?? { id: i.id, title: i.title, platform: i.platform, units: 0, revenue: 0 };
+    const key = i.id ?? `eliminado:${i.title}`; // ventas de juegos que ya se eliminaron
+    const row = byGame.get(key) ?? { id: key, title: i.title, platform: i.platform, units: 0, revenue: 0 };
     row.units += i.qty;
     row.revenue += i.qty * i.price;
-    byGame.set(i.id, row);
+    byGame.set(key, row);
   }
   const top = [...byGame.values()].sort((a, b) => b.units - a.units || b.revenue - a.revenue).slice(0, 5);
   const best = top[0];

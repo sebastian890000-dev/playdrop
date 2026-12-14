@@ -17,9 +17,9 @@ const showcase = [
 
 export function Hero() {
   const { user } = useStore();
-  const { products: live, getProduct: live1, stockOf } = useCatalog();
+  const { products: live, getProduct: live1, stockOf, loaded } = useCatalog();
   // Precios y portadas al día con lo que se edite en el panel admin
-  const shelf = showcase.map((p) => live1(p.id) ?? p);
+  const shelf = showcase.map((p) => (loaded ? live1(p.id) : p)).filter(Boolean); // sin los juegos eliminados
 
   return (
     <section className="relative overflow-hidden">

@@ -22,8 +22,8 @@ export function OrderCodes({ order, saved }) {
         </p>
       </div>
       <ul className="mt-8 space-y-4">
-        {order.items.map((i) => (
-          <li key={i.id} className="rounded-xl border border-line p-4">
+        {order.items.map((i, idx) => (
+          <li key={`${i.id}-${idx}`} className="rounded-xl border border-line p-4">
             <p className="font-semibold">{i.title}{i.qty > 1 ? ` × ${i.qty}` : ""}</p>
             {i.codes.length > 0 && (
               <ul className="mt-2 space-y-1">

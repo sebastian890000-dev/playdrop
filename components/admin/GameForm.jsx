@@ -45,7 +45,7 @@ function Field({ label, hint, children, className = "" }) {
 }
 
 // Formulario para agregar o editar un juego. game = null → juego nuevo.
-export function GameForm({ game, codes, genres, takenCodes, existingIds, sold, onSave, onCancel }) {
+export function GameForm({ game, codes, genres, takenCodes, existingIds, sold, onSave, onCancel, onDelete }) {
   const editing = Boolean(game);
   const [title, setTitle] = useState(game?.title ?? "");
   const [platform, setPlatform] = useState(game?.platform ?? platforms[0].slug);
@@ -58,6 +58,17 @@ export function GameForm({ game, codes, genres, takenCodes, existingIds, sold, o
   const [howMany, setHowMany] = useState(10);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const remove = async () => {
+    setBusy(true);
+    const result = await onDelete(game.id);
+    setBusy(false);
+    if (result?.error) {
+      setError(result.error);
+      setConfirmDelete(false);
+    }
+  };
 
   const list = parseCodes(codeText);
   const duplicates = list.filter((c, i) => list.indexOf(c) !== i || takenCodes.has(c));
@@ -210,7 +221,31 @@ export function GameForm({ game, codes, genres, takenCodes, existingIds, sold, o
           {busy ? "Guardando…" : editing ? "Guardar cambios" : "Agregar juego"}
         </button>
         <button type="button" className="btn btn-ghost btn-lg" onClick={onCancel}>Cancelar</button>
+        {editing && onDelete && !confirmDelete && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-lg ml-auto hover:!border-accent hover:text-accent"
+            onClick={() => setConfirmDelete(true)}
+          >
+            Eliminar juego
+          </button>
+        )}
       </div>
+      {editing && confirmDelete && (
+        <div className="mt-4 rounded-xl border-2 border-accent p-4" role="alertdialog" aria-labelledby="delete-title">
+          <p id="delete-title" className="font-bold">¿Eliminar {game.title}?</p>
+          <p className="mt-1 text-sm text-muted">
+            Deja de aparecer en la tienda y se borran sus {list.length} códigos sin vender. No se puede deshacer.
+            {sold ? ` Sus ${sold} ventas quedan en el historial.` : ""}
+          </p>
+          <div className="mt-3 flex gap-2">
+            <button type="button" className="btn bg-accent text-white disabled:opacity-60" onClick={remove} disabled={busy}>
+              {busy ? "Eliminando…" : "Sí, eliminar"}
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => setConfirmDelete(false)}>No, volver</button>
+          </div>
+        </div>
+      )}
     </form>
   );
 }

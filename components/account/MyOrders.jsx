@@ -41,10 +41,10 @@ export function MyOrders() {
             <p className="num text-lg font-extrabold">{money(o.total)}</p>
           </div>
           <ul className="mt-4 space-y-4">
-            {o.items.map((i) => (
-              <li key={i.id}>
+            {o.items.map((i, idx) => (
+              <li key={`${i.id}-${idx}`}>
                 <p className="font-semibold">
-                  <Link href={`/juego/${i.id}`} className="hover:text-accent">{i.title}</Link>
+                  {i.id ? <Link href={`/juego/${i.id}`} className="hover:text-accent">{i.title}</Link> : i.title}
                   {i.qty > 1 ? ` × ${i.qty}` : ""}
                 </p>
                 <p className="text-sm text-muted">{platformName(i.platform)}</p>

@@ -17,7 +17,8 @@ export function ReviewsView() {
   const { products } = useCatalog();
   const [reviews, setReviews] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ready | missing | error
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [error, setError] = useState("");
@@ -26,7 +27,7 @@ export function ReviewsView() {
   const load = useCallback(async () => {
     const { data, error: err } = await supabase
       .from("reviews")
-      .select("id, name, rating, comment, created_at")
+      .select("id, first_name, last_initial, rating, comment, created_at")
       .order("created_at", { ascending: false })
       .limit(50);
     if (err) return setStatus(missingTable(err) ? "missing" : "error");
@@ -38,23 +39,37 @@ export function ReviewsView() {
     load();
   }, [load]);
 
-  // Si entró con su cuenta, el nombre ya viene puesto
+  // Si entró con su cuenta, el nombre ya viene puesto (la última palabra como apellido)
   useEffect(() => {
-    if (user?.name && !name) setName(user.name);
+    if (!user?.name || firstName || lastName) return;
+    const parts = user.name.trim().split(/\s+/);
+    if (parts.length > 1) {
+      setLastName(parts.pop());
+      setFirstName(parts.join(" "));
+    } else {
+      setFirstName(parts[0]);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const submit = async (e) => {
     e.preventDefault();
     setError("");
-    if (!name.trim()) return setError("Escribí tu nombre.");
+    if (!firstName.trim()) return setError("Escribí tu nombre.");
+    if (!lastName.trim()) return setError("Escribí tu apellido.");
     if (!rating) return setError("Elegí cuántas estrellas le das, de 1 a 5.");
     setBusy(true);
     const { error: err } = await supabase
       .from("reviews")
-      .insert({ name: name.trim().slice(0, 60), rating, comment: comment.trim() ? comment.trim().slice(0, 500) : null });
+      .insert({
+        first_name: firstName.trim().slice(0, 40),
+        last_name: lastName.trim().slice(0, 40),
+        rating,
+        comment: comment.trim() ? comment.trim().slice(0, 500) : null,
+      });
     setBusy(false);
     if (err) {
+      if (err.code === "23505") return setError(err.message); // ya votó alguien con ese apellido
       return setError(missingTable(err) ? "Las calificaciones todavía no están activadas en la base de datos." : "No se pudo enviar. Probá de nuevo.");
     }
     notify("¡Gracias por calificar!");
@@ -83,10 +98,17 @@ export function ReviewsView() {
             </h2>
             <p className="mt-2 text-muted">Tu opinión nos ayuda a mejorar la tienda.</p>
           </div>
-          <label className="block">
-            <span className="mb-1.5 block text-sm font-semibold">Tu nombre</span>
-            <input className="field" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoComplete="name" />
-          </label>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold">Nombre</span>
+              <input className="field" value={firstName} onChange={(e) => setFirstName(e.target.value)} maxLength={40} autoComplete="given-name" />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-semibold">Apellido</span>
+              <input className="field" value={lastName} onChange={(e) => setLastName(e.target.value)} maxLength={40} autoComplete="family-name" />
+            </label>
+          </div>
+          <p className="-mt-2 text-xs text-muted">Se permite una calificación por apellido. En la página se muestra solo la inicial del apellido.</p>
           <StarInput value={rating} onChange={setRating} />
           <label className="block">
             <span className="mb-1.5 block text-sm font-semibold">Comentario <span className="font-normal text-muted">(opcional)</span></span>
@@ -130,7 +152,7 @@ export function ReviewsView() {
             {reviews.map((r) => (
               <li key={r.id} className="rounded-xl border border-line bg-panel p-5">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="font-bold">{r.name}</p>
+                  <p className="font-bold">{r.first_name}{r.last_initial ? ` ${r.last_initial}.` : ""}</p>
                   <Stars value={r.rating} />
                 </div>
                 {r.comment && <p className="mt-2 text-muted">{r.comment}</p>}

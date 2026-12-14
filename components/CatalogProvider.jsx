@@ -145,6 +145,18 @@ export function CatalogProvider({ children }) {
       return { ok: true };
     };
 
+    // Elimina el juego; sus códigos sin vender se borran y las ventas quedan en el historial
+    const deleteGame = async (id) => {
+      const { error } = await supabase.from("games").delete().eq("id", id);
+      await refresh();
+      if (error) {
+        return { error: /foreign key|violates/i.test(error.message)
+          ? "Falta correr supabase/update-calificaciones-y-juegos.sql en Supabase para poder eliminar juegos con ventas."
+          : message(error) };
+      }
+      return { ok: true };
+    };
+
     const restockAll = async (count) => {
       const { data, error } = await supabase.rpc("restock_all", { p_n: count });
       await refresh();
@@ -163,6 +175,7 @@ export function CatalogProvider({ children }) {
       recordOrder,
       loadCodes,
       saveGame,
+      deleteGame,
       restockAll,
     };
   }, [rows, stockMap, soldMap, orders, loaded, refreshCatalog, refreshOrders]);

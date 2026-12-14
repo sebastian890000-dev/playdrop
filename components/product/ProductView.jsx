@@ -14,7 +14,8 @@ import { RelatedProducts } from "@/components/product/RelatedProducts";
 // agregó en el panel admin, se muestra la versión guardada.
 export function ProductView({ id, initial }) {
   const { loaded, getProduct, stockOf } = useCatalog();
-  const p = getProduct(id) ?? initial;
+  // Si el admin eliminó el juego, ya no se muestra aunque esté en el catálogo base
+  const p = getProduct(id) ?? (loaded ? null : initial);
 
   if (!p) {
     if (!loaded) return null;

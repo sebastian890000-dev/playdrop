@@ -9,6 +9,7 @@ import { AdminStats } from "@/components/admin/AdminStats";
 import { GameTable } from "@/components/admin/GameTable";
 import { GameForm } from "@/components/admin/GameForm";
 import { TestTools } from "@/components/admin/TestTools";
+import { ReviewsAdmin } from "@/components/admin/ReviewsAdmin";
 
 export function AdminPanel() {
   const { ready, user, notify } = useStore();
@@ -43,7 +44,7 @@ export function AdminPanel() {
     );
   }
 
-  const { products, orders, stock, sold, saveGame, getProduct, restockAll } = catalog;
+  const { products, orders, stock, sold, saveGame, deleteGame, getProduct, restockAll } = catalog;
   const genres = [...new Set(products.map((p) => p.genre))].sort();
 
   if (editing) {
@@ -60,6 +61,14 @@ export function AdminPanel() {
           existingIds={new Set(catalog.allProducts.map((p) => p.id))}
           sold={game ? sold(game.id) : 0}
           onCancel={() => setEditing(null)}
+          onDelete={async (id) => {
+            const result = await deleteGame(id);
+            if (result.ok) {
+              notify(`${game.title} eliminado de la tienda`);
+              setEditing(null);
+            }
+            return result;
+          }}
           onSave={async (saved, list) => {
             const result = await saveGame(saved, list);
             if (result.ok) {
@@ -97,6 +106,10 @@ export function AdminPanel() {
         <h2 id="games-title" className="mb-4 font-display text-2xl font-extrabold tracking-tight">Juegos</h2>
         <GameTable products={products} stock={stock} sold={sold} onEdit={setEditing} />
       </section>
+
+      <div className="mt-12">
+        <ReviewsAdmin notify={notify} />
+      </div>
 
       <p className="mt-8 text-sm text-muted">
         Los juegos, códigos y ventas se guardan en Supabase: se ven igual desde cualquier navegador o computadora.
