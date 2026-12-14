@@ -2,6 +2,7 @@
 
 import { money, platforms } from "@/lib/products";
 import { platformColor } from "@/lib/products";
+import { SalesByDay } from "@/components/admin/SalesByDay";
 
 // Estadísticas a partir de las ventas registradas
 export function AdminStats({ orders, products, stock }) {
@@ -50,6 +51,10 @@ export function AdminStats({ orders, products, stock }) {
           Todavía no hay ventas. Cuando se pague un carrito, acá aparecen el juego más vendido y las ventas por consola.
         </p>
       ) : (
+        <>
+        <div className="mt-3">
+          <SalesByDay orders={orders} />
+        </div>
         <div className="mt-3 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
           <div className="rounded-xl border border-line bg-panel p-5">
             <h3 className="font-bold">Más vendidos</h3>
@@ -90,6 +95,7 @@ export function AdminStats({ orders, products, stock }) {
             </ul>
           </div>
         </div>
+        </>
       )}
     </section>
   );
