@@ -5,7 +5,9 @@ import { Logo } from "@/components/ui/Logo";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { UserMenu } from "@/components/layout/UserMenu";
+import Link from "next/link";
 import { CartButton } from "@/components/cart/CartButton";
+import { StarIcon } from "@/components/ui/StarIcon";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 
 export function Header() {
@@ -19,6 +21,9 @@ export function Header() {
         <SearchBar />
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           <UserMenu />
+          <Link href="/calificar" className="btn btn-ghost !px-3" aria-label="Calificar la tienda" title="Calificar la tienda">
+            <StarIcon />
+          </Link>
           <CartButton />
           <button
             className="btn btn-ghost !px-3 xl:hidden"

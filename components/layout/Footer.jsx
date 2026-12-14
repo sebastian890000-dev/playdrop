@@ -10,6 +10,7 @@ const columns = [
       { label: "Todos los juegos", href: "/juegos" },
       { label: "Tarjetas regalo", href: "/tarjetas-regalo" },
       { label: "Cómo comprar", href: "/#como-funciona" },
+      { label: "Calificar la tienda", href: "/calificar" },
     ],
   },
   {

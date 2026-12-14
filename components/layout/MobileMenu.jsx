@@ -25,6 +25,7 @@ export function MobileMenu({ onClose }) {
         {user && !isAdmin(user) && (
           <Link href="/mis-compras" onClick={onClose} className="rounded-md px-2 py-3 font-semibold hover:bg-panel">Mis compras</Link>
         )}
+        <Link href="/calificar" onClick={onClose} className="rounded-md px-2 py-3 hover:bg-panel">Calificar la tienda</Link>
         {!user && <AuthButtons className="mt-2 grid grid-cols-2 sm:hidden" onClick={onClose} />}
       </div>
     </div>

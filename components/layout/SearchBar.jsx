@@ -20,7 +20,7 @@ export function SearchBar({ className = "ml-auto hidden md:block", onSearch }) {
         type="search"
         placeholder="Buscar juegos o claves…"
         aria-label="Buscar"
-        className="h-10 w-full rounded-lg border border-line bg-panel px-3 text-sm outline-none placeholder:text-muted focus:border-accent md:w-56 lg:w-64"
+        className="h-10 w-full rounded-lg border border-line bg-panel px-3 text-sm outline-none placeholder:text-muted focus:border-accent md:w-56 lg:w-64 xl:w-44 2xl:w-64"
       />
     </form>
   );
